@@ -1,51 +1,193 @@
-let arregloIzquierda=[];
-let arregloDerecha =[];
-
-function agragarEdad(){
-    let edad = document.getElementById("edad");
-    let edadValue=edad.value;
-    let valorEdad=parseInt(edadValue);
-    arregloIzquierda.push(valorEdad)
-    mostrarPantalla();
+let edadesIzquierda = [];
+let edadesDerecha = [];
+ 
+function agregarEdad() {
+    let txtEdad = document.getElementById("edad").value;
+    let txtEdadEntera = parseInt(txtEdad);
+    edadesIzquierda.push(txtEdadEntera);
+    edadesDerecha.push(txtEdadEntera);
+    mostrarEdadesIzquierda();
+    mostrarEdadesDerecha();
+    return;
 }
-function mostrarPantalla(){
-    let ctxIzquierdo = document.getElementById("tablaIzquierda");
-    ctxIzquierdo.innerHTML="";
-    for( let i=0; i < arregloIzquierda.length;i++){
-        ctxIzquierdo.innerHTML += "<tr><td>"+arregloIzquierda[i] +"</td><td><button class='btn-eliminar'type='button' onclick='eliminarIzquierda("+i+")'>Eliminar</button></td><td><button class='btn-mover' onclick='moverDerecha("+i+")'>➜</button></td></tr>"
-
+ 
+function mostrarEdadesIzquierda() {
+    let html = "";
+    for (let i = 0; i < edadesIzquierda.length; i++) {
+        html += "<tr>";
+        html += "<td>" + edadesIzquierda[i] + "</td>";
+        html += "<td><button class='btn-eliminar' onclick='eliminarIzquierda(" + i + ")'>Eliminar</button></td>";
+        html += "<td><button class='btn-mover' onclick='moverIzquierda(" + i + ")'>Mover</button></td>";
+        html += "</tr>";
     }
+    let suma = sumarEdadesIzquierda();
+    
+    
+    html += "<tr>";
+    html += "<td>" + suma + "</td>";
+    html += "<td>" + "Total Suma" + "</td>";
+    html += "<td>" + "" + "</td>";
+    html += "</tr>";
 
+    let restar= restarEdadesIzquierda();
+    
+    
+    html += "<tr>";
+    html += "<td>" + restar + "</td>";
+    html += "<td>" + "Total resta" + "</td>";
+    html += "<td>" + "" + "</td>";
+    html += "</tr>";
+     let promedio= promedioEdadesIzquierda();
+    
+    
+    html += "<tr>";
+    html += "<td>" + promedio + "</td>";
+    html += "<td>" + "Total promedio" + "</td>";
+    html += "<td>" + "" + "</td>";
+    html += "</tr>";
+    
+    
+
+    document.getElementById("tablaIzquierda").innerHTML = html;
 }
-function eliminarIzquierda(indice){
-    arregloIzquierda.splice(indice,1);
-    mostrarPantalla();
-
+ 
+function eliminarIzquierda(posicion) {
+    edadesIzquierda.splice(posicion, 1);
+    mostrarEdadesIzquierda();
+    mostrarEdadesDerecha();
 }
-function mostrarDerecha(){
-    let ctxDerecho = document.getElementById("tablaDerecha");
-    ctxDerecho.innerHTML="";
-    for( let i=0; i < arregloDerecha.length;i++){
-        ctxDerecho.innerHTML +=  "<tr><td><button class='btn-mover' onclick='moverIzquierda("+i+")'>⬅</button> </td><td> "+arregloDerecha[i]+" </td><td><button class='btn-eliminar' onclick='eliminarDerecha("+i+")' >Eliminar</button></td></tr>"
-
+ 
+function moverIzquierda(posicion) {
+    let edad = edadesIzquierda.splice(posicion, 1);
+    edadesDerecha.push(edad[0]);
+    mostrarEdadesIzquierda();
+    mostrarEdadesDerecha();
+}
+ 
+function mostrarEdadesDerecha() {
+    let html = "";
+    for (let i = 0; i < edadesDerecha.length; i++) {
+        html += "<tr>";
+        html += "<td><button class='btn-mover' onclick='moverDerecha(" + i + ")'>Mover</button></td>";
+        html += "<td>" + edadesDerecha[i] + "</td>";
+        html += "<td><button class='btn-eliminar' onclick='eliminarDerecha(" + i + ")'>Eliminar</button></td>";
+        html += "</tr>"; 
+        
     }
+  let suma = sumarEdadesDerecha();
+    
+    
+    html += "<tr>";
+    html += "<td>" + suma + "</td>";
+    html += "<td>" + "Total Suma" + "</td>";
+    html += "<td>" + "" + "</td>";
+    html += "</tr>";
+
+    let restar= restarEdadesDerecha();
+    html += "<tr>";
+    html += "<td>" + restar + "</td>";
+    html += "<td>" + "Total resta " + "</td>";
+    html += "<td>" + "" + "</td>";
+    html += "</tr>";
+    
+      let promedio= promedioEdadesDerecha();
+    
+    
+    html += "<tr>";
+    html += "<td>" + promedio + "</td>";
+    html += "<td>" + "Total Promedio" + "</td>";
+    html += "<td>" + "" + "</td>";
+    html += "</tr>";
+      
+    document.getElementById("tablaDerecha").innerHTML = html;
+}
+ 
+function eliminarDerecha(posicion) {
+    edadesDerecha.splice(posicion, 1);
+    mostrarEdadesIzquierda();
+    mostrarEdadesDerecha();
+}
+ 
+function moverDerecha(posicion) {
+    let edad = edadesDerecha.splice(posicion, 1);
+    edadesIzquierda.push(edad[0]);
+    mostrarEdadesIzquierda();
+    mostrarEdadesDerecha();
+}
+ 
+function limpiarArreglos() {
+    edadesIzquierda = [];
+    edadesDerecha = [];
+    mostrarEdadesIzquierda();
+    mostrarEdadesDerecha();
+}
+ 
+function moverTodoDerecha() {
+    edadesDerecha.push(...edadesIzquierda);
+    edadesIzquierda = [];
+    mostrarEdadesIzquierda();
+    mostrarEdadesDerecha();
+}
+ 
+function moverTodoIzquierda() {
+    edadesIzquierda.push(...edadesDerecha);
+    edadesDerecha = [];
+    mostrarEdadesIzquierda();
+    mostrarEdadesDerecha();
+}
+ 
+function sumarEdadesIzquierda() {
+    let suma = 0;
+    for (let i = 0; i < edadesIzquierda.length; i++) {
+        suma += edadesIzquierda[i];
+    }
+    return suma;
+ 
+}
+function restarEdadesIzquierda() {
+    let resta = 0;
+    for (let i = 0; i < edadesIzquierda.length; i++) {
+        resta -= edadesIzquierda[i];
+    }
+    return resta;
+ 
+}
+
+function promedioEdadesIzquierda(){
+    let suma =0;
+    for (let i = 0; i < edadesIzquierda.length; i++) {
+        suma += edadesIzquierda[i];
+    }
+    const promedio=suma/ edadesIzquierda.length
+
+    return promedio;
 
 }
-function eliminarDerecha(indice){
-    arregloDerecha.splice(indice,1);
-    mostrarDerecha();
+function sumarEdadesDerecha() {
+    let suma = 0;
+    for (let i = 0; i < edadesDerecha.length; i++) {
+        suma += edadesDerecha[i];
+    }
+    return suma;
+ 
 }
-function moverDerecha(indice){
-    let valorIzquierda = arregloIzquierda[indice]
-    arregloDerecha.push(valorIzquierda)
-    eliminarIzquierda(indice)
-    mostrarDerecha();
+function restarEdadesDerecha() {
+    let resta = 0;
+    for (let i = 0; i < edadesDerecha.length; i++) {
+        resta -= edadesDerecha[i];
+    }
+    return resta;
+ 
+}
+function promedioEdadesDerecha(){
+    let suma =0;
+    for (let i = 0; i < edadesDerecha.length; i++) {
+        suma += edadesDerecha[i];
+    }
+    const promedio=suma/ edadesDerecha.length
+
+    return promedio;
 
 }
-function moverIzquierda(indice){
-    let valorDerecha = arregloDerecha[indice]
-    arregloIzquierda.push(valorDerecha)
-    eliminarDerecha(indice)
-    mostrarPantalla();
 
-}
+

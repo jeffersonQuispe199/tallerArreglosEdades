@@ -1,27 +1,31 @@
+
 <!DOCTYPE html>
 <html lang="es">
-
+ 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Arreglos de Edades</title>
     <link rel="stylesheet" href="arreglos.css">
-    <script src="arreglos.js"></script>
 </head>
-
+ 
 <body>
-
+ 
     <main class="contenedor">
         <h1>Gestión de Arreglos de Edades</h1>
-
+ 
         <section class="formulario">
             <input type="number" id="edad" placeholder="Ingrese una edad">
-            <button type="button" onclick="agragarEdad()">Agregar</button>
+            <button onclick="agregarEdad()">Agregar</button>
+            <button onclick="limpiarArreglos()">Limpiar</button>
+            
+           
         </section>
-
+ 
         <section class="tablas">
             <div class="tabla-contenedor">
                 <h2>Arreglo Izquierdo</h2>
+                  <button onclick="moverTodoDerecha()">Mover Todo derecho</button>
                 <table>
                     <thead>
                         <tr>
@@ -34,27 +38,28 @@
                         <tr>
                             <td>12</td>
                             <td>
-                                <button class="btn-eliminar">Eliminar</button>
+                                <button class="btn-eliminar" onclick="eliminarIzquierda(0)">Eliminar</button>
                             </td>
                             <td>
-                                <button class="btn-mover">➜</button>
+                                <button class="btn-mover" onclick="moverIzquierda(0)">➜</button>
                             </td>
                         </tr>
                         <tr>
                             <td>15</td>
                             <td>
-                                <button class="btn-eliminar">Eliminar</button>
+                                <button class="btn-eliminar" onclick="eliminarIzquierda(1)">Eliminar</button>
                             </td>
                             <td>
-                                <button class="btn-mover">➜</button>
+                                <button class="btn-mover" onclick="moverIzquierda(1)">➜</button>
                             </td>
                         </tr>
                     </tbody>
                 </table>
             </div>
-
+ 
             <div class="tabla-contenedor">
                 <h2>Arreglo Derecho</h2>
+                 <button onclick="moverTodoIzquierda()">Mover Todo izquierdo</button>
                 <table>
                     <thead>
                         <tr>
@@ -66,31 +71,32 @@
                     <tbody id="tablaDerecha">
                         <tr>
                             <td>
-                                <button class="btn-mover">⬅</button>
+                                <button class="btn-mover" onclick="moverDerecha(0)">⬅</button>
                             </td>
-                            <td>20</td>
+                            <td>12</td>
                             <td>
-                                <button class="btn-eliminar">Eliminar</button>
+                                <button class="btn-eliminar" onclick="eliminarDerecha(0)">Eliminar</button>
                             </td>
                         </tr>
-
+ 
                         <tr>
                             <td>
-                                <button class="btn-mover">⬅</button>
+                                <button class="btn-mover" onclick="moverDerecha(1)">⬅</button>
                             </td>
-                            <td>25</td>
+                            <td>15</td>
                             <td>
-                                <button class="btn-eliminar">Eliminar</button>
+                                <button class="btn-eliminar" onclick="eliminarDerecha(1)">Eliminar</button>
                             </td>
                         </tr>
-
+ 
                     </tbody>
                 </table>
             </div>
         </section>
     </main>
-
-   
+ 
+    <script src="arreglos.js"></script>
 </body>
-
+ 
 </html>
+ 
